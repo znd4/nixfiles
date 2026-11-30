@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  imports = [ ./background-refresh.nix ];
+
   programs.kubeswitch = {
     enable = true;
     commandName = "kubeswitch";
