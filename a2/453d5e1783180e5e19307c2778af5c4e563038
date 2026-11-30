@@ -1,0 +1,42 @@
+home-manager/programs/kubeswitch/kubeswitch-refresh.sh
+  s_9da47cef23a909::t_0c0a06da2ee805 6-8
+  s_9da47cef23a909::t_fc7ed08dc39411 14
+  s_9da47cef23a909::t_2e76731b39375b 85-86
+  s_9da47cef23a909::t_782bc0ff4946e4 116-119
+  s_9da47cef23a909::t_da0cf01c5e4ce6 16
+  s_9da47cef23a909::t_276d588ec37fdf 67-68
+  s_9da47cef23a909::t_cee218dc56ac5a 152
+  s_9da47cef23a909::t_9e4acb49d61471 136
+  s_9da47cef23a909::t_c74586cad4a7ee 1-5,9-13,15,17-66,69-84,87-115,120-135,137-151,153-165
+  s_9da47cef23a909::t_fc15aa78c179cb 166-172
+home-manager/programs/kubeswitch/background-refresh.nix
+  s_9da47cef23a909::t_42e3746cd708cd 109-110
+  s_9da47cef23a909::t_4cd4dfdbeeaa3b 145
+  s_9da47cef23a909::t_94b50d42f03235 206
+  s_9da47cef23a909::t_7a07da630eb0ac 184
+  s_9da47cef23a909::t_cd9e162b9d7673 115
+  s_9da47cef23a909::t_baacd9a2cb7ea7 1-55,57-64,68-74,79-89,91-108,111-114,116-126,128-135,137-144,146-183,185-205,207-227
+  s_9da47cef23a909::t_82b72382a36c7f 136
+  s_9da47cef23a909::t_fa28bb7b4c3d74 90
+  s_9da47cef23a909::t_9e4970707fb883 65-67,75-78
+  s_9da47cef23a909::t_a2983bd01c7f5b 127
+  s_9da47cef23a909::t_6bbd9e0d81c7eb 56
+home-manager/programs/kubeswitch/default.nix
+  s_9da47cef23a909::t_a2d0dd1f4f7296 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a2453d5e1783180e5e19307c2778af5c4e563038",
+  "prompts": {},
+  "sessions": {
+    "s_9da47cef23a909": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "be2e87ea-72a2-4d4d-8141-2678f905d644",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Zane Dufour <zane@znd4.dev>"
+    }
+  }
+}
