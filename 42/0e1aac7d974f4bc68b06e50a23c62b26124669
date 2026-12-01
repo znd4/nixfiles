@@ -1,0 +1,19 @@
+home-manager/programs/tmux.nix
+  s_86c030b11206d4::t_3f76d79520f819 359-360
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "420e1aac7d974f4bc68b06e50a23c62b26124669",
+  "prompts": {},
+  "sessions": {
+    "s_86c030b11206d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a64f7d17-ccda-4d36-98e8-d004f2836474",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Zane Dufour <zane@znd4.dev>"
+    }
+  }
+}
