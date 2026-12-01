@@ -356,6 +356,8 @@ in
           extraConfig = ''
             set -g @thumbs-upcase-command '${if pkgs.stdenv.isDarwin then "open" else "xdg-open"} {}'
             set -g @thumbs-regexp-1 '(?:https?://|git@|git://|ssh://|ftp://|file:///)[^ ]+[^.,;:)\]> ]'
+            # Like the built-in path pattern, but the last segment cannot end in "."
+            set -g @thumbs-regexp-2 '(?P<match>(?:[.\w\-@$~\[\]]+)?(?:/[.\w\-@$\[\]]*[\w\-@$\]])+)'
           '';
         }
         {
