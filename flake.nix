@@ -104,6 +104,18 @@
     ghostty-hm-module.url = "git+ssh://git@github.com/znd4/ghostty-hm-module.git?shallow=1";
     git-town-znd4.url = "git+ssh://git@github.com/znd4/git-town.git?shallow=1&ref=home-manager";
 
+    disko = {
+      url = "git+ssh://git@github.com/nix-community/disko.git?shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Shared NixOS modules: nixosModules.{remoteUnlock,wakeOnLan}. Its other
+    # inputs are not used here, so they follow ours where they can.
+    homelab = {
+      url = "git+ssh://git@github.com/znd4/homelab.git?shallow=1&ref=bootstrap-first-host";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.disko.follows = "disko";
+    };
+
     home-manager = {
       url = "git+ssh://git@github.com/nix-community/home-manager.git?shallow=1&ref=release-25.11"; # Match your nixpkgs version
       inputs.nixpkgs.follows = "nixpkgs"; # Ensure it uses the same nixpkgs
