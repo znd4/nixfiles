@@ -549,10 +549,10 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1797196771,
-        "narHash": "sha256-WIqTF45q0YgQFkSUmtmydg+Gtn/h/+C/RFUJWibfGEM=",
+        "lastModified": 1797197339,
+        "narHash": "sha256-og+61JKDyc5N3n+0wLpCuyzCKBKvooaMXKAp9lqTUHA=",
         "ref": "bootstrap-first-host",
-        "rev": "e84f5eb343bbba9593e53672e529995c8090ca0d",
+        "rev": "b6a3c0665bb3c9936dfddc2d9dcc011c1f0eb5f1",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/znd4/homelab.git"
