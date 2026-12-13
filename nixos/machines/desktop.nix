@@ -1,4 +1,5 @@
-# The desktop. NixOS is on its own disk, the second one; Nobara stays on the
+# The desktop: MSI PRO Z790-A WIFI (MS-7E07), i5-13600K, onboard Intel I225-V
+# ethernet (igc). NixOS is on its own disk, the second one; Nobara stays on the
 # first until this one is proven (pick it from the firmware's boot menu).
 #
 # Root is LUKS2 + btrfs (disko). At boot the initrd waits for the passphrase,
@@ -22,7 +23,8 @@ let
   #   disk:  ls -l /dev/disk/by-id/   (the empty disk, NOT the Nobara one)
   #   mac:   ip -br link              (the onboard ethernet port)
   disk = "/dev/disk/by-id/TODO-second-disk";
-  mac = "00:00:00:00:00:00";
+  # Onboard Intel I225-V (igc), read from the machine on 2026-12-13.
+  mac = "04:7c:16:78:f9:0a";
   facterReport = ./desktop-facter.json;
 in
 {
