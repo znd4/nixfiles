@@ -19,10 +19,11 @@
   ...
 }:
 let
-  # TODO(hardware): read these from the machine booted into the installer.
-  #   disk:  ls -l /dev/disk/by-id/   (the empty disk, NOT the Nobara one)
-  #   mac:   ip -br link              (the onboard ethernet port)
-  disk = "/dev/disk/by-id/TODO-second-disk";
+  # Read from the machine (under Nobara) on 2026-12-13.
+  # Samsung 980 PRO 1TB (nvme1n1). It held an abandoned Nobara 43 install
+  # (8 GB used, last used 2025-12-01). Nobara and the games stay on the
+  # 990 EVO Plus 2TB (nvme0n1).
+  disk = "/dev/disk/by-path/pci-0000:02:00.0-nvme-1";
   # Onboard Intel I225-V (igc), read from the machine on 2026-12-13.
   mac = "04:7c:16:78:f9:0a";
   facterReport = ./desktop-facter.json;
