@@ -25,5 +25,7 @@ in
     (mkSkillFiles skillSrc ".claude/skills/git-town")
     # Jujutsu (jj) agentic workflow skill. Pinned via the flake input; the two
     # scripts under scripts/ carry their 0755 mode from the git source.
-    // (mkSkillFiles jjSkillSrc ".claude/skills/jujutsu-workflow");
+    // (mkSkillFiles jjSkillSrc ".claude/skills/jujutsu-workflow")
+    # Openterface Mini-KVM: screen capture, keys, secrets, BIOS, USB switch.
+    // (mkSkillFiles ../claude-skills/openterface ".claude/skills/openterface");
 }
