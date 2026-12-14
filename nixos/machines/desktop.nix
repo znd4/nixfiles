@@ -66,6 +66,17 @@ in
   # KDE Plasma, as on the Nobara install this replaces.
   services.desktopManager.plasma6.enable = true;
   services.displayManager.defaultSession = "plasma";
+  # Two GPUs: the RTX 4080 drives the monitors, the Intel iGPU's HDMI goes to
+  # the KVM. Left to choose, KWin renders on the iGPU and its copy to the
+  # NVIDIA outputs fails (GL_FRAMEBUFFER_INCOMPLETE_*), freezing the main
+  # screen. Name the cards by PCI address (cardN can swap between boots; the
+  # by-path names hold ':' which KWIN_DRM_DEVICES uses as its separator) and
+  # put NVIDIA first so it is KWin's primary GPU.
+  services.udev.extraRules = ''
+    KERNEL=="card[0-9]*", SUBSYSTEM=="drm", KERNELS=="0000:01:00.0", SYMLINK+="dri/gpu-nvidia"
+    KERNEL=="card[0-9]*", SUBSYSTEM=="drm", KERNELS=="0000:00:02.0", SYMLINK+="dri/gpu-intel"
+  '';
+  environment.sessionVariables.KWIN_DRM_DEVICES = "/dev/dri/gpu-nvidia:/dev/dri/gpu-intel";
   users.users.admin = {
     isNormalUser = true;
     description = "Administration (sudo)";
