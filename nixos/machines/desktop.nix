@@ -93,6 +93,12 @@ in
     cudaSupport = true;
     inherit (pkgs) cudaPackages;
   };
+  # Stream the LG (DP-5), not the KVM's 1080p HDMI. Sunshine's KMS capture
+  # takes an index into the connected NVIDIA outputs, in connector order:
+  # 0 = HDMI-A-5 (KVM), 1 = DP-5 (LG). Unplugging the KVM shifts the index;
+  # check `Name:` lines in ~/.config/sunshine/sunshine.log if the stream
+  # shows the wrong screen.
+  services.sunshine.settings.output_name = 1;
   environment.sessionVariables.KWIN_DRM_DEVICES = "/dev/dri/gpu-nvidia:/dev/dri/gpu-intel";
   users.users.admin = {
     isNormalUser = true;
