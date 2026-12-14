@@ -38,14 +38,70 @@ in
   ];
 
   programs.mosh.enable = true;
+
+  # Accounts. The daily account (${username}: desktop, browser, games, Sunshine)
+  # has no admin rights, so an unlocked session can't become root. Admin work
+  # goes through `admin` (sudo with its password) or root over SSH with the
+  # deploy key. Every SSH key lives in 1Password on the Mac, never here.
+  users.mutableUsers = false;
+  users.users.${username} = {
+    extraGroups = lib.mkForce [
+      "networkmanager"
+      "input"
+      "uinput"
+      "video"
+      "audio"
+    ];
+    # 1Password: "desktop login password" (the lock screen). Off the repo,
+    # like the admin hash below.
+    hashedPasswordFile = "/etc/secrets/${username}-password.hash";
+    openssh.authorizedKeys.keys = [ outputs.defaultKeys."desktop.local" ];
+  };
+  # The LUKS passphrase is the gate at boot; after the unlock the daily
+  # session starts by itself, so a remote wake can go straight to Sunshine.
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = username;
+  };
+  # KDE Plasma, as on the Nobara install this replaces.
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.defaultSession = "plasma";
+  users.users.admin = {
+    isNormalUser = true;
+    description = "Administration (sudo)";
+    extraGroups = [ "wheel" ];
+    # 1Password: "desktop admin password". The hash is kept off the public
+    # repo; it is installed with the system (nixos-anywhere --extra-files).
+    hashedPasswordFile = "/etc/secrets/admin-password.hash";
+    openssh.authorizedKeys.keys = [ outputs.defaultKeys."desktop.local" ];
+  };
+  # 1Password: "desktop root deploy key" (for nixos-rebuild --target-host).
+  # Ed25519 until 1Password supports ssh-mldsa44-ed25519 (planned 2027).
+  users.users.root.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKC+9EJS68mk/jPb5WfZt7i1Mo0TNDFyy0cbfe5ApZ2 desktop root deploy key"
+  ];
+  security.sudo.wheelNeedsPassword = true;
+
   services.openssh = {
     enable = true;
     settings = {
       PasswordAuthentication = false;
-      AllowUsers = [ username ];
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "prohibit-password";
+      AllowUsers = [
+        username
+        "admin"
+        "root"
+      ];
+      # Post-quantum hybrid key exchange only (OpenSSH 10 default; pinned so
+      # that a client can't fall back to classical-only).
+      KexAlgorithms = [
+        "mlkem768x25519-sha256"
+        "sntrup761x25519-sha512"
+        "sntrup761x25519-sha512@openssh.com"
+      ];
     };
   };
-  users.users.${username}.openssh.authorizedKeys.keys = [ outputs.defaultKeys."desktop.local" ];
 
   # Hardware detection: nixos-anywhere writes the report at install time
   # (--generate-hardware-config nixos-facter). It also adds the NIC driver to
