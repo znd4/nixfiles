@@ -12,6 +12,7 @@
 {
   config,
   lib,
+  pkgs,
   inputs,
   username,
   modulesPath,
@@ -76,6 +77,22 @@ in
     KERNEL=="card[0-9]*", SUBSYSTEM=="drm", KERNELS=="0000:01:00.0", SYMLINK+="dri/gpu-nvidia"
     KERNEL=="card[0-9]*", SUBSYSTEM=="drm", KERNELS=="0000:00:02.0", SYMLINK+="dri/gpu-intel"
   '';
+  # Sunshine emulates DualSense pads through uhid; give it to the seat user.
+  # uaccess is applied in 73-seat-late.rules, so the tag must be set in a file
+  # sorted before it (extraRules lands in 99-local.rules, too late).
+  services.udev.packages = [
+    (pkgs.writeTextDir "lib/udev/rules.d/70-sunshine-uhid.rules" ''
+      KERNEL=="uhid", SUBSYSTEM=="misc", OPTIONS+="static_node=uhid", TAG+="uaccess"
+    '')
+  ];
+  # Sunshine (enabled in modules/sunshine.nix) built with CUDA, so NVENC can
+  # take frames straight from the 4080. Without it Sunshine can't load
+  # libcuda (its capability wrapper ignores LD_LIBRARY_PATH) and falls back
+  # to software x264. The CUDA build bakes in /run/opengl-driver/lib.
+  services.sunshine.package = pkgs.sunshine.override {
+    cudaSupport = true;
+    inherit (pkgs) cudaPackages;
+  };
   environment.sessionVariables.KWIN_DRM_DEVICES = "/dev/dri/gpu-nvidia:/dev/dri/gpu-intel";
   users.users.admin = {
     isNormalUser = true;
@@ -146,7 +163,9 @@ in
     "usbhid"
     "sd_mod"
   ];
-  boot.kernelModules = [ "kvm-intel" ];
+  # uhid: loaded at boot so /dev/uhid is a real device and the Sunshine
+  # gamepad rule (uaccess) applies to it.
+  boot.kernelModules = [ "kvm-intel" "uhid" ];
 
   networking.useDHCP = lib.mkDefault true;
 
