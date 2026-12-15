@@ -36,6 +36,7 @@ in
     (import ../disko/luks-btrfs.nix { device = disk; })
     inputs.homelab.nixosModules.remoteUnlock
     inputs.homelab.nixosModules.wakeOnLan
+    ./desktop-sunshine.nix
   ];
 
   programs.mosh.enable = true;
@@ -77,28 +78,6 @@ in
     KERNEL=="card[0-9]*", SUBSYSTEM=="drm", KERNELS=="0000:01:00.0", SYMLINK+="dri/gpu-nvidia"
     KERNEL=="card[0-9]*", SUBSYSTEM=="drm", KERNELS=="0000:00:02.0", SYMLINK+="dri/gpu-intel"
   '';
-  # Sunshine emulates DualSense pads through uhid; give it to the seat user.
-  # uaccess is applied in 73-seat-late.rules, so the tag must be set in a file
-  # sorted before it (extraRules lands in 99-local.rules, too late).
-  services.udev.packages = [
-    (pkgs.writeTextDir "lib/udev/rules.d/70-sunshine-uhid.rules" ''
-      KERNEL=="uhid", SUBSYSTEM=="misc", OPTIONS+="static_node=uhid", TAG+="uaccess"
-    '')
-  ];
-  # Sunshine (enabled in modules/sunshine.nix) built with CUDA, so NVENC can
-  # take frames straight from the 4080. Without it Sunshine can't load
-  # libcuda (its capability wrapper ignores LD_LIBRARY_PATH) and falls back
-  # to software x264. The CUDA build bakes in /run/opengl-driver/lib.
-  services.sunshine.package = pkgs.sunshine.override {
-    cudaSupport = true;
-    inherit (pkgs) cudaPackages;
-  };
-  # Stream the LG (DP-5), not the KVM's 1080p HDMI. Sunshine's KMS capture
-  # takes an index into the connected NVIDIA outputs, in connector order:
-  # 0 = HDMI-A-5 (KVM), 1 = DP-5 (LG). Unplugging the KVM shifts the index;
-  # check `Name:` lines in ~/.config/sunshine/sunshine.log if the stream
-  # shows the wrong screen.
-  services.sunshine.settings.output_name = 1;
   environment.sessionVariables.KWIN_DRM_DEVICES = "/dev/dri/gpu-nvidia:/dev/dri/gpu-intel";
   users.users.admin = {
     isNormalUser = true;
