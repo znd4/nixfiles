@@ -103,9 +103,10 @@ in
       default = config.services.desktopManager.plasma6.enable;
       defaultText = lib.literalExpression "config.services.desktopManager.plasma6.enable";
       description = ''
-        Turn the screen on (kscreen-doctor --dpms on) when Sunshine starts and
-        before each stream, so KMS capture has an image after KDE's idle
-        screen-off.
+        Keep the screen on for KMS capture, which has no image from a
+        powered-off output: turn it on when Sunshine starts, before each
+        stream and after resume from sleep, and stop KDE turning it off when
+        idle (it still goes off when the machine suspends).
       '';
     };
   };
@@ -154,6 +155,35 @@ in
         '')
       ];
     }
+
+    (mkIf cfg.wakeScreen {
+      # On connect Sunshine tests the screen before any prep command runs, so
+      # the screen must already be on when a client arrives. Two ways it can
+      # be off:
+      #
+      # 1. Resumed from sleep (Moonlight's Wake PC): KDE keeps the screen off
+      #    until there is input. Turn it on after every resume. The user
+      #    manager's environment carries the session's WAYLAND_DISPLAY.
+      systemd.user.services.sunshine-screen-on = {
+        description = "Turn the screen on for Sunshine";
+        serviceConfig = {
+          Type = "oneshot";
+          # Give KWin a moment to bring its outputs back after resume.
+          ExecStartPre = "${pkgs.coreutils}/bin/sleep 3";
+          ExecStart = "${screenOn}";
+        };
+      };
+      powerManagement.resumeCommands = ''
+        ${pkgs.systemd}/bin/systemctl --no-block --machine=${username}@.host --user start sunshine-screen-on.service || true
+      '';
+      # 2. Awake but idle: KDE turns the screen off before it suspends the
+      #    machine. Don't; the screen goes off with the machine at suspend.
+      #    A system default, so a user's own powerdevilrc still wins.
+      environment.etc."xdg/powerdevilrc".text = ''
+        [AC][Display]
+        TurnOffDisplayWhenIdle=false
+      '';
+    })
 
     (mkIf cfg.cuda {
       services.sunshine.package = pkgs.sunshine.override {
