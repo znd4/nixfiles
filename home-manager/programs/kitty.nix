@@ -49,6 +49,7 @@
       };
       themeFile = "tokyo_night_moon"; # "tokyo_night_{moon,storm}"
       font = {
+        name = "MonaspiceNe NFM";
         package = pkgs.nerd-fonts.monaspace;
       };
     };
