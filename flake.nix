@@ -201,6 +201,14 @@
       url = "github:lukasl-dev/pi.nix/92c057264e847c4676a80a5d57e968b5d25828a6";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    # Rex (Superlogical's terminal multiplexer): the prebuilt release plus its
+    # home-manager module (home-manager/programs/rex.nix). Stable channel, to
+    # match the Rex app on the Macs. The lock pins the exact release; run
+    # `nix flake update rex` to move to the newest one.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     darwin = {
       url = "git+ssh://git@github.com/LnL7/nix-darwin.git?shallow=1&ref=nix-darwin-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
