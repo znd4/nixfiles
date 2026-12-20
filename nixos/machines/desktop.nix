@@ -58,6 +58,10 @@ in
     # like the admin hash below.
     hashedPasswordFile = "/etc/secrets/${username}-password.hash";
     openssh.authorizedKeys.keys = [ outputs.defaultKeys."desktop.local" ];
+    # Start this account's systemd user services at boot and keep them running
+    # when no session is open: the Rex server (home-manager/programs/rex.nix)
+    # must stay reachable from the Macs over ssh.
+    linger = true;
   };
   # The LUKS passphrase is the gate at boot; after the unlock the daily
   # session starts by itself, so a remote wake can go straight to Sunshine.
