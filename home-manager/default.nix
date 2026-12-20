@@ -174,6 +174,9 @@ in
     enable = true;
     extensions = with pkgs; [
       gh-dash
+      # gh stack: stacked branches and PRs. From the nixpkgs-gh pin (see
+      # flake.nix), the only one of our nixpkgs inputs that packages it.
+      inputs.nixpkgs-gh.legacyPackages.${system}.gh-stack
       (buildGoModule {
         src = "${inputs.gh-s}";
         name = "gh-s";
