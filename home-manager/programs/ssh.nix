@@ -131,13 +131,19 @@ in
         identityFile = "${pkgs.writeText "${name}_id_rsa.pub" value}";
       }) config.znd4.keys
       // {
-        # The desktop gaming PC, reached as nobara-pc.local while it runs
-        # Nobara (it is meant to go back to NixOS). Same 1Password "Desktop"
-        # key as desktop.local.
+        # The desktop gaming PC. `desktop` is its NixOS install (second disk);
+        # `nobara` is the Nobara install still on the first disk. Both use the
+        # same 1Password "Desktop" key as desktop.local.
         desktop = {
+          hostname = "desktop.local";
+          user = "znd4";
+          identitiesOnly = true;
+          identityFile = "${pkgs.writeText "desktop_id_rsa.pub" config.znd4.keys."desktop.local"}";
+        };
+        nobara = {
           hostname = "nobara-pc.local";
           user = "znd4";
-          extraOptions.HostKeyAlias = "desktop";
+          extraOptions.HostKeyAlias = "nobara";
           identitiesOnly = true;
           identityFile = "${pkgs.writeText "desktop_id_rsa.pub" config.znd4.keys."desktop.local"}";
         };
