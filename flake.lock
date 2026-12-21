@@ -2,7 +2,7 @@
   "nodes": {
     "bun2nix": {
       "inputs": {
-        "flake-parts": "flake-parts_3",
+        "flake-parts": "flake-parts_4",
         "import-tree": "import-tree",
         "nixpkgs": [
           "hunkdiff",
@@ -27,7 +27,7 @@
     },
     "bun2nix_2": {
       "inputs": {
-        "flake-parts": "flake-parts_4",
+        "flake-parts": "flake-parts_5",
         "nixpkgs": [
           "pi-coding-agent",
           "nixpkgs"
@@ -130,6 +130,27 @@
         "url": "ssh://git@github.com/LnL7/nix-darwin.git"
       }
     },
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796912355,
+        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+        "ref": "refs/heads/master",
+        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@github.com/nix-community/disko.git"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@github.com/nix-community/disko.git"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -204,6 +225,24 @@
         "nixpkgs-lib": "nixpkgs-lib_3"
       },
       "locked": {
+        "lastModified": 1743550720,
+        "narHash": "sha256-hIshGgKZCgWh6AYJpJmRgFdR3WUbkY04o82X05xqQiY=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "c621e8422220273271f52058f618c94e405bb0f5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_4": {
+      "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib_4"
+      },
+      "locked": {
         "lastModified": 1769996383,
         "narHash": "sha256-AnYjnFWgS49RlqX7LrC4uA+sCCDBj0Ry/WOJ5XWAsa0=",
         "owner": "hercules-ci",
@@ -217,7 +256,7 @@
         "type": "github"
       }
     },
-    "flake-parts_4": {
+    "flake-parts_5": {
       "inputs": {
         "nixpkgs-lib": [
           "pi-coding-agent",
@@ -239,9 +278,9 @@
         "type": "github"
       }
     },
-    "flake-parts_5": {
+    "flake-parts_6": {
       "inputs": {
-        "nixpkgs-lib": "nixpkgs-lib_4"
+        "nixpkgs-lib": "nixpkgs-lib_5"
       },
       "locked": {
         "lastModified": 1709336216,
@@ -458,6 +497,30 @@
         "url": "ssh://git@github.com/nix-community/home-manager.git"
       }
     },
+    "homelab": {
+      "inputs": {
+        "flake-parts": "flake-parts_3",
+        "nixos-generators": "nixos-generators",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797751627,
+        "narHash": "sha256-O6oVsrBGoNo0itYcqibARcEMh/JufE8kr/nCtHdXnSQ=",
+        "ref": "main",
+        "rev": "7497c67d29a263dcdad4e346d1f95901a0a8f0c8",
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@github.com/znd4/homelab.git"
+      },
+      "original": {
+        "ref": "main",
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@github.com/znd4/homelab.git"
+      }
+    },
     "hunkdiff": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -544,6 +607,43 @@
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/oxalica/nil.git"
+      }
+    },
+    "nixlib": {
+      "locked": {
+        "lastModified": 1736643958,
+        "narHash": "sha256-tmpqTSWVRJVhpvfSN9KXBvKEXplrwKnSZNAoNPf/S/s=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "1418bc28a52126761c02dd3d89b2d8ca0f521181",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
+    "nixos-generators": {
+      "inputs": {
+        "nixlib": "nixlib",
+        "nixpkgs": [
+          "homelab",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1742568034,
+        "narHash": "sha256-QaMEhcnscfF2MqB7flZr+sLJMMYZPnvqO4NYf9B4G38=",
+        "owner": "nix-community",
+        "repo": "nixos-generators",
+        "rev": "42ee229088490e3777ed7d1162cb9e9d8c3dbb11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixos-generators",
+        "type": "github"
       }
     },
     "nixpkgs": {
@@ -655,6 +755,21 @@
     },
     "nixpkgs-lib_3": {
       "locked": {
+        "lastModified": 1743296961,
+        "narHash": "sha256-b1EdN3cULCqtorQ4QeWgLMrd5ZGOjLSLemfa00heasc=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "e4822aea2a6d1cdd36653c134cacfd64c97ff4fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
+    "nixpkgs-lib_4": {
+      "locked": {
         "lastModified": 1769909678,
         "narHash": "sha256-cBEymOf4/o3FD5AZnzC3J9hLbiZ+QDT/KDuyHXVJOpM=",
         "owner": "nix-community",
@@ -668,7 +783,7 @@
         "type": "github"
       }
     },
-    "nixpkgs-lib_4": {
+    "nixpkgs-lib_5": {
       "locked": {
         "dir": "lib",
         "lastModified": 1709237383,
@@ -875,6 +990,7 @@
         "claude-skills-bendrucker": "claude-skills-bendrucker",
         "dagger": "dagger",
         "darwin": "darwin",
+        "disko": "disko",
         "flake-parts": "flake-parts",
         "gh-f": "gh-f",
         "gh-s": "gh-s",
@@ -885,6 +1001,7 @@
         "herdr": "herdr",
         "herdr-plugin-thumbs": "herdr-plugin-thumbs",
         "home-manager": "home-manager",
+        "homelab": "homelab",
         "hunkdiff": "hunkdiff",
         "jujutsu-workflow-skill": "jujutsu-workflow-skill",
         "nil": "nil",
@@ -948,7 +1065,7 @@
     },
     "sessionx": {
       "inputs": {
-        "flake-parts": "flake-parts_5",
+        "flake-parts": "flake-parts_6",
         "nixpkgs": [
           "nixpkgs"
         ]

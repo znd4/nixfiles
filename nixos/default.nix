@@ -49,9 +49,13 @@ in
     };
   };
   programs.ssh = {
-    knownHostsFiles = (
-      lib.attrsets.mapAttrsToList (name: value: (pkgs.writeText name value)) outputs.knownHosts
-    );
+    # builtins.toFile, not pkgs.writeText: the ssh module reads these files
+    # during evaluation, and a writeText file must be built first (import from
+    # derivation), which fails when evaluating from a Mac (nixos-anywhere,
+    # nixos-rebuild --target-host).
+    knownHostsFiles = lib.attrsets.mapAttrsToList (
+      name: value: builtins.toFile "known-hosts-${name}" value
+    ) outputs.knownHosts;
   };
 
   # need for building raspberry pi images
