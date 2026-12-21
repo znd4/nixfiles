@@ -506,16 +506,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797466405,
+        "lastModified": 1797751627,
         "narHash": "sha256-O6oVsrBGoNo0itYcqibARcEMh/JufE8kr/nCtHdXnSQ=",
-        "ref": "nixos-modules-remote-unlock-wol",
-        "rev": "ab2561065745223cbf0dab8e1872b1f7cfb5264f",
+        "ref": "main",
+        "rev": "7497c67d29a263dcdad4e346d1f95901a0a8f0c8",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/znd4/homelab.git"
       },
       "original": {
-        "ref": "nixos-modules-remote-unlock-wol",
+        "ref": "main",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/znd4/homelab.git"

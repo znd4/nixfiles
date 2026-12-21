@@ -111,7 +111,7 @@
     # Shared NixOS modules: nixosModules.{remoteUnlock,wakeOnLan}. Its other
     # inputs are not used here, so they follow ours where they can.
     homelab = {
-      url = "git+ssh://git@github.com/znd4/homelab.git?shallow=1&ref=nixos-modules-remote-unlock-wol";
+      url = "git+ssh://git@github.com/znd4/homelab.git?shallow=1&ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.disko.follows = "disko";
     };
